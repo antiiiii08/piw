@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aku Masih Menunggumu di Tempat yang Sama</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Vintage & Elegant -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background-color: #f9f3e9;
+      background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4c1a7' fill-opacity='0.3'%3E%3Cpath d='M5 6V5H6V6z'/%3E%3C/g%3E%3C/svg%3E");
+      padding: 2rem;
+    }
+
+    .vintage-card {
+      font-family: 'Playfair Display', serif;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 1px solid #d1bda3;
+      background: #fdfaf5;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .vintage-card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, transparent 20%, #fdfaf5 20%, #fdfaf5 80%, transparent 80%), 
+                  radial-gradient(circle, transparent 20%, #fdfaf5 20%, #fdfaf5 80%, transparent 80%) 25px 25px;
+      background-size: 50px 50px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .unlock-animation {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    /* Typewriter Effect */
+    .typewriter {
+      overflow: hidden;
+      white-space: nowrap;
+      animation: typing 25s steps(400, end), blink-caret 0.75s step-end infinite;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #5a4a3f;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: #5a4a3f; }
+    }
+
+    .typewriter::after {
+      content: "|";
+      display: inline-block;
+      margin-left: 3px;
+      border-right: 2px solid #5a4a3f;
+      animation: blink-caret 0.75s step-end infinite;
+    }
+
+    /* Paper texture overlay */
+    .paper-texture {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0L100,100M100,0L0,100" stroke="%23e0d5c4" stroke-width="0.5"/></svg>');
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+  <div class="vintage-card rounded-xl p-8 md:p-10 max-w-2xl w-full relative hover:scale-[1.01] duration-300">
+
+    <div class="paper-texture"></div>
+    <div class="content text-center">
+
+      <!-- Judul Surat -->
+      <h1 class="text-3xl md:text-4xl font-bold text-amber-900 mb-2 leading-tight">“Aku Masih Menunggumu di Tempat yang Sama”</h1>
+      <p class="text-sm text-amber-800 italic mb-8">Buka dengan kode ajaib tanggal lahirmu...</p>
+
+      <!-- Audio Player -->
+      <div class="mb-8">
+        <audio controls class="w-full rounded-lg bg-amber-50 p-3 text-xs shadow-inner">
+          <source src="https://cdn.pixabay.com/audio/2021/11/25/audio_c9413a82bd.mp3" type="audio/mpeg">
+          Browser Anda tidak mendukung audio.
+        </audio>
+        <p class="text-xs text-amber-700 mt-2 italic">Putar lagu ini... biarkan ia menemani setiap kata yang kau baca.</p>
+      </div>
+
+      <!-- Form Input Kode -->
+      <div id="lockScreen" class="transition-opacity duration-500">
+        <input 
+          type="password" 
+          id="codeInput" 
+          placeholder="Masukkan kode (contoh: 270708)" 
+          class="block w-full p-4 mb-4 text-center border-b-2 border-amber-400 focus:outline-none focus:border-amber-600 bg-transparent text-amber-900 placeholder-amber-600 text-lg font-medium"
+          maxlength="6"
+        >
+        <button 
+          onclick="validateCode()" 
+          class="bg-amber-700 hover:bg-amber-800 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+        >
+          🔓 Buka Surat Ini
+        </button>
+        <p id="errorMessage" class="text-red-600 text-sm mt-3 h-6 font-medium"></p>
+      </div>
+
+      <!-- Konten Rahasia Surat -->
+      <div id="secretContent" class="hidden opacity-0 mt-10 mx-auto max-w-xl text-left leading-relaxed">
+        <div class="unlock-animation">
+          <div class="border-t-4 border-b-4 border-dashed border-amber-400 py-6 px-4 mb-6 bg-amber-50 bg-opacity-40 rounded-lg relative">
+            <div class="typewriter">
+Aku bertahan satu tahun penuh, menutup hati rapat-rapat, karena aku tahu aku tak akan sanggup berjalan dengan orang lain. Semua langkahku masih kembali padamu. Aku jujur, selalu jujur, meski setiap kali aku bicara, kamu memilih mengelak.
+
+Lalu, entah mengapa, aku iseng membuka second bu-mu. Dan di sana, hatiku seketika runtuh. Aku melihat kamu duduk begitu dekat dengan dia, dijodohkan oleh teman-temanmu, seolah-olah ada dunia kecil yang sengaja tidak mengundangku. Rasanya sesak, nyesek, seakan dada ini diremas. Aku gemetar, ingin menangis, karena tiba-tiba semua kesabaranku seperti sia-sia.
+
+Aku ingin bertanya padamu, tapi aku takut… takut lagi-lagi aku dianggap posesif. Padahal semua ini lahir dari rasa sayang, dari hati yang selalu tulus mengingatmu. Sementara aku di sini, selalu terbuka, kamu justru bersembunyi di balik jawaban yang kabur.
+
+Kamu tahu? Aku hanya ingin kejelasan. Aku ingin tahu, apakah aku masih punya ruang di hatimu, ataukah aku hanyalah bayangan yang perlahan kau tinggalkan. Aku ingin bicara, tapi juga ingin tetap menjaga dirimu agar tak merasa terikat.
+
+Dan di antara semua rasa sakit ini, aku hanya bisa menulis… menuliskan nyeri yang tak sanggup kusimpan sendiri. Semoga kelak kamu tahu, bahwa cinta ini tidak pernah main-main, meski akhirnya harus berakhir dengan aku yang berdiri sendirian.
+            </div>
+          </div>
+          <p class="text-right text-amber-800 italic text-sm mt-4 pr-2">— Ditulis dengan tangan gemetar, dan hati yang masih menunggu.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function validateCode() {
+      const input = document.getElementById('codeInput').value.trim();
+      const errorMessage = document.getElementById('errorMessage');
+      const lockScreen = document.getElementById('lockScreen');
+      const secretContent = document.getElementById('secretContent');
+
+      if (input === "270708") {
+        errorMessage.textContent = "";
+        lockScreen.classList.add('opacity-0');
+        setTimeout(() => {
+          lockScreen.style.display = 'none';
+          secretContent.classList.remove('hidden');
+          secretContent.classList.add('opacity-100');
+        }, 500);
+      } else {
+        errorMessage.textContent = "❌ Kode salah. Coba lagi.";
+        document.getElementById('codeInput').value = "";
+        document.getElementById('codeInput').focus();
+      }
+    }
+
+    // Optional: Play audio on unlock
+    document.addEventListener('DOMContentLoaded', () => {
+      const audio = document.querySelector('audio');
+      const unlockBtn = document.querySelector('button[onclick="validateCode()"]');
+      unlockBtn.addEventListener('click', () => {
+        if (document.getElementById('codeInput').value.trim() === "270708") {
+          setTimeout(() => {
+            audio.play().catch(e => console.log("Autoplay blocked:", e));
+          }, 1000);
+        }
+      });
+    });
+  </script>
+
+</body>
+  </html>
